@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090d">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; object-src 'none'; upgrade-insecure-requests">
 <title>RED PANEL — Gaming Settings Demo</title>
 <style>
 :root{color-scheme:dark;--bg:#09090d;--panel:#14141b;--line:#292932;--red:#ff3048;--muted:#9a9aa6;--white:#f6f6f8}
@@ -31,6 +33,6 @@ main{max-width:560px;margin:auto}.top{display:flex;align-items:center;justify-co
 </main>
 <script>
 const ids=['look','size'];ids.forEach(id=>{const el=document.getElementById(id),out=document.getElementById(id+'Val');el.addEventListener('input',()=>out.textContent=el.value)});
-document.getElementById('save').addEventListener('click',()=>{const b=document.getElementById('save');b.textContent='Settings saved in this preview ✓';setTimeout(()=>b.textContent='Save demo settings',1800)});
+document.getElementById('save').addEventListener('click',()=>{document.getElementById('save').textContent='Saved in this preview ✓'});
 document.getElementById('reset').addEventListener('click',()=>{document.getElementById('look').value=65;document.getElementById('size').value=50;ids.forEach(id=>document.getElementById(id+'Val').textContent=document.getElementById(id).value);document.querySelectorAll('.switch').forEach((el,i)=>el.checked=i===0)});
 </script></body></html>
