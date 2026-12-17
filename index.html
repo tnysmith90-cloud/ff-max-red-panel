@@ -136,4 +136,5 @@ document.getElementById('espWidth').addEventListener('input',e=>{document.getEle
 document.getElementById('espMove').addEventListener('click',()=>{espTargets.forEach(el=>{el.style.left=(10+Math.random()*80)+'%';el.style.top=(12+Math.random()*76)+'%'});drawEsp()});
 document.getElementById('espReset').addEventListener('click',()=>{espTargets.forEach((el,i)=>{el.style.left=espDefaults[i][0];el.style.top=espDefaults[i][1]});drawEsp()});
 window.addEventListener('resize',drawEsp);drawEsp();
-\n</script></body></html>
+
+</script></body></html>
