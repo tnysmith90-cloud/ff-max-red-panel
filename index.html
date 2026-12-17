@@ -53,6 +53,19 @@ main{max-width:560px;margin:auto}.top{display:flex;align-items:center;justify-co
 <div class="item" style="margin-top:14px"><div><strong>Connection</strong><small>Use stable Wi-Fi or cellular; avoid downloads during matches.</small></div></div>
 <div class="item" style="margin-top:14px"><div><strong>iPhone settings</strong><small>Keep iOS and the game updated. Low Power Mode can limit performance; turn it off for a session if battery allows.</small></div></div>
 </section>
+<div class="section">AIM TRAINING • SAFE PRACTICE</div>
+<section class="card">
+<p style="color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 14px">Standalone touch practice only. These controls do not move your in-game crosshair, track opponents, or interact with Free Fire MAX.</p>
+<div class="rangehead"><strong>Practice smoothing</strong><span class="value" id="smoothVal">35</span></div>
+<input id="smooth" type="range" min="0" max="100" value="35">
+<div class="ends"><span>DIRECT</span><span>SMOOTH</span></div>
+<div class="rangehead" style="margin-top:16px"><strong>Tracking drill target</strong><span class="value" id="aimScore">0 hits</span></div>
+<div id="aimArena" style="height:190px;position:relative;overflow:hidden;border:1px solid #49323a;border-radius:14px;background:radial-gradient(circle at center,#241018,#0c0c11);margin-top:10px;touch-action:manipulation">
+<button id="aimTarget" aria-label="Practice target" style="position:absolute;left:42%;top:38%;width:48px;height:48px;border-radius:50%;border:3px solid #ff8a98;background:radial-gradient(circle,#ff3048 0 28%,#771426 30% 58%,#ff7182 60% 66%,#260b12 68%);box-shadow:0 0 18px #ff304877"></button>
+</div>
+<div class="actions"><button class="btn primary" id="newTarget">Move target</button><button class="btn secondary" id="resetAim">Reset score</button></div>
+<p style="color:var(--muted);font-size:11px;line-height:1.5;margin-bottom:0">Tap the target to score a hit. Move target manually between taps. No timers or background activity run.</p>
+</section>
 <div class="section">PERSONAL SETTINGS</div>
 <section class="card"><div class="rangehead"><strong>Look sensitivity</strong><span class="value" id="lookVal">65</span></div><input id="look" type="range" min="1" max="100" value="65"><div class="ends"><span>LOW</span><span>HIGH</span></div></section>
 <section class="card"><div class="rangehead"><strong>Button size</strong><span class="value" id="sizeVal">50</span></div><input id="size" type="range" min="1" max="100" value="50"><div class="ends"><span>COMPACT</span><span>LARGE</span></div></section>
@@ -66,7 +79,12 @@ ffNames.forEach((name,i)=>{const row=document.createElement('div');row.style.mar
 function setFF(values){values.forEach((v,i)=>{document.getElementById('ff'+i).value=v;document.getElementById('ffv'+i).textContent=v})}
 document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>setFF(btn.dataset.values.split(',').map(Number))));
 document.getElementById('copy-ff').addEventListener('click',()=>{const values=ffNames.map((n,i)=>n+': '+document.getElementById('ff'+i).value).join(' | ');const box=document.createElement('textarea');box.value=values;document.body.appendChild(box);box.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}box.remove();document.getElementById('copy-status').textContent=ok?'Copied: '+values:'Copy manually: '+values});
+const smooth=document.getElementById('smooth');smooth.addEventListener('input',()=>document.getElementById('smoothVal').textContent=smooth.value);
+let aimHits=0;const target=document.getElementById('aimTarget'),arena=document.getElementById('aimArena');
+target.addEventListener('click',()=>{aimHits++;document.getElementById('aimScore').textContent=aimHits+' hits'});
+document.getElementById('newTarget').addEventListener('click',()=>{const maxX=Math.max(0,arena.clientWidth-target.offsetWidth),maxY=Math.max(0,arena.clientHeight-target.offsetHeight);target.style.left=Math.round(Math.random()*maxX)+'px';target.style.top=Math.round(Math.random()*maxY)+'px'});
+document.getElementById('resetAim').addEventListener('click',()=>{aimHits=0;document.getElementById('aimScore').textContent='0 hits'});
 const ids=['look','size'];ids.forEach(id=>{const el=document.getElementById(id),out=document.getElementById(id+'Val');el.addEventListener('input',()=>out.textContent=el.value)});
 document.getElementById('save').addEventListener('click',()=>{document.getElementById('save').textContent='Saved in this preview ✓'});
-document.getElementById('reset').addEventListener('click',()=>{document.getElementById('look').value=65;document.getElementById('size').value=50;ids.forEach(id=>document.getElementById(id+'Val').textContent=document.getElementById(id).value);setFF(ffDefaults);document.getElementById('copy-status').textContent='';document.querySelectorAll('.switch').forEach((el,i)=>el.checked=i===0)});
+document.getElementById('reset').addEventListener('click',()=>{document.getElementById('look').value=65;document.getElementById('size').value=50;ids.forEach(id=>document.getElementById(id+'Val').textContent=document.getElementById(id).value);setFF(ffDefaults);smooth.value=35;document.getElementById('smoothVal').textContent='35';aimHits=0;document.getElementById('aimScore').textContent='0 hits';document.getElementById('copy-status').textContent='';document.querySelectorAll('.switch').forEach((el,i)=>el.checked=i===0)});
 </script></body></html>
